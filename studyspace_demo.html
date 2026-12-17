@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudySpace — Student Dashboard</title>
+<style>
+:root{--bg:#080914;--panel:#111326;--panel2:#171a32;--line:#292b4a;--text:#f5f5ff;--muted:#9da1c2;--pink:#ff4ca0;--violet:#8b5cf6;--cyan:#45d7ed;--green:#52e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#29204d 0%,transparent 38%),var(--bg);color:var(--text);font:15px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+aside{background:rgba(10,11,26,.82);border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin:3px 8px 34px}.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;box-shadow:0 0 24px #9b55ef66}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:#777d9f;margin:22px 10px 9px;text-transform:uppercase}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px 12px;border-radius:11px;color:#aeb2d0;margin:2px 0;display:flex;align-items:center;gap:12px}
+.nav button:hover,.nav button.active{background:#22213f;color:white}.nav button.active{box-shadow:inset 3px 0 var(--pink)}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.side-note{position:absolute;bottom:20px;left:16px;right:16px;background:linear-gradient(145deg,#201d43,#15172e);border:1px solid #39345f;border-radius:15px;padding:14px;color:#bfc2dd;font-size:12px;line-height:1.5}
+main{padding:28px clamp(18px,4vw,52px) 55px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:30px}
+.search{display:flex;align-items:center;gap:10px;max-width:540px;width:100%;background:#121429;border:1px solid var(--line);padding:12px 15px;border-radius:13px;color:var(--muted)}
+.search input{background:none;border:0;outline:0;color:white;width:100%}
+.profile{display:flex;align-items:center;gap:10px;color:#c5c7df;font-size:13px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff5aa9,#805bff);display:grid;place-items:center;font-weight:800}
+h1{font-size:clamp(27px,4vw,39px);margin:0 0 8px;letter-spacing:-1.2px}.sub{color:var(--muted);margin:0 0 25px}
+.hero{position:relative;overflow:hidden;border:1px solid #403365;border-radius:21px;padding:28px;background:linear-gradient(115deg,#29204c,#171a36 60%,#172b42);margin-bottom:27px}
+.hero:after{content:"✦";position:absolute;right:8%;top:-40px;font-size:190px;color:#ffffff0b}
+.hero .eyebrow{color:#d9a7ff;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800}
+.hero h2{font-size:25px;margin:10px 0 8px}.hero p{color:#c0c2dc;max-width:580px;margin:0 0 18px;line-height:1.55}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:linear-gradient(100deg,var(--pink),#a35cff);box-shadow:0 6px 22px #a84bcb33}
+.btn.secondary{background:#252747;border:1px solid #414469;box-shadow:none}.btn.small{padding:8px 12px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.section-head h3{margin:0;font-size:17px}.section-head span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{background:linear-gradient(145deg,#171a32,#101225);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:132px;transition:.2s;cursor:pointer}
+.tile:hover{transform:translateY(-3px);border-color:#6e5caa;box-shadow:0 10px 30px #0005}
+.tile-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:14px;background:#34234c}
+.tile h4{margin:0 0 5px;font-size:14px}.tile p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
+.pink{background:#42203e}.blue{background:#18384a}.green{background:#173d38}.gold{background:#45351e}
+.workspace{display:grid;grid-template-columns:1.35fr .85fr;gap:15px;margin-top:15px}
+.card{background:#111427;border:1px solid var(--line);border-radius:17px;padding:19px}
+.card h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+textarea,input.field{width:100%;background:#090d1d;border:1px solid #303451;border-radius:10px;padding:12px;color:white;outline:none;margin:12px 0}
+textarea{resize:vertical;min-height:83px}.field:focus,textarea:focus{border-color:#9c67ef}
+.output{background:#0b1020;border:1px solid #303451;border-radius:11px;padding:13px;margin-top:12px;min-height:50px;color:#d9dcf5;white-space:pre-wrap;line-height:1.55;font-size:13px}
+.progress{height:7px;background:#292c48;border-radius:20px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--violet));transition:.3s}
+.statrow{display:flex;justify-content:space-between;color:#c7c9e2;font-size:12px}
+.quiz-q{font-size:14px;line-height:1.5;margin:13px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answers button{background:#1a1e37;border:1px solid #353957;border-radius:9px;padding:10px;text-align:left;font-size:13px}.answers button:hover{border-color:var(--cyan)}
+.notice{border:1px solid #51417a;background:#211c3b;color:#d8c9ff;border-radius:11px;padding:11px 12px;font-size:12px;line-height:1.5;margin-top:12px}
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.game{border-radius:13px;min-height:90px;padding:13px;background:linear-gradient(140deg,#202044,#17192f);border:1px solid #303352}.game b{display:block;margin:8px 0 3px;font-size:13px}.game small{color:var(--muted)}
+footer{text-align:center;color:#656b8d;font-size:11px;padding:32px 0 0}
+.hidden{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.game-grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto;padding:13px;border-right:0;border-bottom:1px solid var(--line)}.logo{margin:0 8px 12px}.nav{display:flex;overflow:auto;gap:4px}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav button .ico{display:none}main{padding:20px 15px}.top{margin-bottom:22px}.profile span{display:none}.hero{padding:22px}.grid{gap:10px}.tile{padding:13px;min-height:120px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="logo"><div class="logo-mark">✦</div> StudySpace</div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-target="home"><span class="ico">⌂</span> Home</button>
+    <button data-target="math"><span class="ico">∑</span> Math Lab</button>
+    <button data-target="apps"><span class="ico">▦</span> Apps</button>
+    <button data-target="games"><span class="ico">🎮</span> Games</button>
+  </nav>
+  <div class="nav-label">Study tools</div>
+  <nav class="nav">
+    <button data-target="math"><span class="ico">✧</span> AI Math Helper</button>
+    <button data-target="practice"><span class="ico">✓</span> Practice</button>
+  </nav>
+  <div class="side-note"><b style="color:#fff">Your study space</b><br>Tools for learning, practicing, and staying organized. This demo runs locally in your browser.</div>
+</aside>
+<main>
+  <div class="top">
+    <div class="search">⌕ <input id="searchBox" placeholder="Search tools and sections..."><span style="font-size:11px">↵</span></div>
+    <div class="profile"><div class="avatar">S</div><span>Student workspace</span></div>
+  </div>
+
+  <section id="home">
+    <h1>Welcome back<span style="color:var(--pink)">.</span></h1>
+    <p class="sub">Your space to learn, explore, and get things done.</p>
+    <div class="hero">
+      <div class="eyebrow">✦ STUDYSPACE AI</div>
+      <h2>Make math make sense.</h2>
+      <p>Work through tricky problems with clear explanations, then test what you've learned with quick practice.</p>
+      <button class="btn" onclick="showSection('math')">Open Math Lab&nbsp; →</button>
+    </div>
+    <div class="section-head"><h3>Quick launch</h3><span>YOUR FAVORITE TOOLS</span></div>
+    <div class="grid">
+      <div class="tile" onclick="showSection('math')"><div class="tile-icon pink">✧</div><h4>AI Math Helper</h4><p>Get a worked explanation for a math problem.</p></div>
+      <div class="tile" onclick="showSection('practice')"><div class="tile-icon blue">∑</div><h4>Math Practice</h4><p>Try questions and track your practice.</p></div>
+      <div class="tile" onclick="showSection('games')"><div class="tile-icon green">🎮</div><h4>Games</h4><p>Open the mini games in this demo.</p></div>
+      <div class="tile" onclick="showSection('apps')"><div class="tile-icon gold">▦</div><h4>App Library</h4><p>Shortcuts and study resources.</p></div>
+    </div>
+    <div class="section-head"><h3>Keep learning</h3><span>YOUR ACTIVITY</span></div>
+    <div class="card">
+      <div class="statrow"><b>Math practice progress</b><span id="homeCount">0 questions completed</span></div>
+      <div class="progress"><span id="homeBar"></span></div>
+      <div class="muted">Progress is stored only in this browser on this device.</div>
+    </div>
+  </section>
+
+  <section id="math" class="hidden">
+    <h1>Math Lab<span style="color:var(--pink)">.</span></h1>
+    <p class="sub">A companion for understanding your i-Ready Math topics.</p>
+    <div class="workspace">
+      <div class="card">
+        <h3>✧ AI Math Helper</h3>
+        <p class="muted">Enter a problem to get a step-by-step explanation. This demo supports basic arithmetic and simple linear equations.</p>
+        <textarea id="problem" placeholder="Example: 3x + 5 = 20   or   24 ÷ 6 + 7"></textarea>
+        <button class="btn" onclick="solveProblem()">Explain this problem</button>
+        <div class="output" id="solution">Your explanation will appear here.</div>
+        <div class="notice">Use this to understand the method, then enter your answer yourself in your learning platform. This page does not connect to or control i-Ready.</div>
+      </div>
+      <div class="card">
+        <h3>i-Ready Math Companion</h3>
+        <p class="muted">Choose a topic to review before or after a lesson.</p>
+        <div class="tile" style="min-height:auto;margin-top:13px" onclick="setExample('What is 15% of 80?')"><h4>Percentages</h4><p>Percent of a number, discounts, and rates.</p></div>
+        <div class="tile" style="min-height:auto;margin-top:9px" onclick="setExample('Solve: 4x - 7 = 21')"><h4>Expressions & equations</h4><p>Variables, simplifying, and solving.</p></div>
+        <div class="tile" style="min-height:auto;margin-top:9px" onclick="setExample('A rectangle is 8 units long and 5 units wide. Find its area.')"><h4>Geometry</h4><p>Area, perimeter, and measurement.</p></div>
+        <div class="notice">Automation demo: the Start button below runs a simulated sequence on this page only—not on i-Ready or another school account.</div>
+        <button class="btn secondary" style="margin-top:12px" onclick="runDemo()">▶ Start demo</button>
+        <div class="output" id="demoStatus">Ready to demonstrate the practice workflow.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <h1>Math Practice<span style="color:var(--pink)">.</span></h1>
+    <p class="sub">Quick questions to build confidence.</p>
+    <div class="card" style="max-width:700px">
+      <div class="statrow"><b id="qTopic">Algebra warm-up</b><span id="qNumber">Question 1</span></div>
+      <div class="quiz-q" id="question">Solve: 3x + 4 = 19. What is x?</div>
+      <div class="answers" id="answers">
+        <button onclick="answer(0)">x = 3</button><button onclick="answer(1)">x = 5</button><button onclick="answer(2)">x = 7</button><button onclick="answer(3)">x = 15</button>
+      </div>
+      <div class="output" id="feedback">Choose an answer to see an explanation.</div>
+      <button class="btn secondary" style="margin-top:12px" onclick="nextQuestion()">Next question →</button>
+      <div class="progress"><span id="practiceBar"></span></div>
+      <div class="statrow"><span>Correct answers</span><b id="score">0</b></div>
+    </div>
+  </section>
+
+  <section id="apps" class="hidden">
+    <h1>App Library<span style="color:var(--pink)">.</span></h1>
+    <p class="sub">A few useful study shortcuts.</p>
+    <div class="grid">
+      <div class="tile"><div class="tile-icon blue">📐</div><h4>Desmos</h4><p>Graphing and visual math exploration.</p><button class="btn small secondary" onclick="window.open('https://www.desmos.com/calculator','_blank')">Open site ↗</button></div>
+      <div class="tile"><div class="tile-icon green">📚</div><h4>Khan Academy</h4><p>Lessons and practice for math topics.</p><button class="btn small secondary" onclick="window.open('https://www.khanacademy.org/math','_blank')">Open site ↗</button></div>
+      <div class="tile"><div class="tile-icon pink">🧮</div><h4>Calculator</h4><p>Open a standard calculator.</p><button class="btn small secondary" onclick="window.open('https://www.desmos.com/scientific','_blank')">Open site ↗</button></div>
+      <div class="tile"><div class="tile-icon gold">📝</div><h4>Notes</h4><p>Use the box below for your own notes.</p><textarea id="notes" placeholder="Write study notes here..." style="min-height:65px"></textarea></div>
+    </div>
+  </section>
+
+  <section id="games" class="hidden">
+    <h1>Games<span style="color:var(--pink)">.</span></h1>
+    <p class="sub">Small built-in games for a quick break.</p>
+    <div class="game-grid">
+      <div class="game">🔢<b>Number Sprint</b><small>Quick arithmetic challenge</small><button class="btn small secondary" onclick="numberSprint()">Play</button></div>
+      <div class="game">🧠<b>Memory Match</b><small>Coming soon in this demo</small></div>
+      <div class="game">🧩<b>Logic Puzzles</b><small>Coming soon in this demo</small></div>
+      <div class="game">🎯<b>Equation Target</b><small>Coming soon in this demo</small></div>
+    </div>
+    <div class="output" id="gameOutput">Choose a game to start.</div>
+  </section>
+  <footer>StudySpace demo · No school login required · No data is sent to a server</footer>
+</main>
+</div>
+<script>
+const sections=['home','math','practice','apps','games'];
+function showSection(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));document.querySelectorAll('[data-target]').forEach(b=>b.classList.toggle('active',b.dataset.target===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.target)));
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter'){let q=e.target.value.toLowerCase();let match=sections.find(s=>s.includes(q))||(q.includes('iready')||q.includes('math')?'math':q.includes('game')?'games':q.includes('app')?'apps':null);if(match)showSection(match)}});
+function setExample(t){document.getElementById('problem').value=t;document.getElementById('problem').focus()}
+function solveProblem(){
+ const raw=document.getElementById('problem').value.trim(), out=document.getElementById('solution');
+ if(!raw){out.textContent='Type a math problem first.';return}
+ let m=raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*x\s*([+-]\s*\d+(?:\.\d+)?)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/i);
+ if(m){let a=+m[1],b=+m[2].replace(/\s/g,''),c=+m[3];if(a===0){out.textContent='The coefficient of x cannot be zero in this equation.';return}let x=(c-b)/a;out.textContent=`Start with: ${raw}\n1. Undo the constant term by subtracting ${b} from both sides.\n2. That gives ${a}x = ${c-b}.\n3. Divide both sides by ${a}.\nSo x = ${Number(x.toFixed(6))}.\n\nCheck: substitute this value back into the original equation.`;return}
+ if(/^[\d\s+\-*/().]+$/.test(raw)){try{let val=Function('"use strict";return ('+raw+')')();if(Number.isFinite(val)){out.textContent=`Expression: ${raw}\nUse order of operations: parentheses, exponents, multiplication/division, then addition/subtraction.\nValue: ${val}`;return}}catch(e){}}
+ let pct=raw.match(/(\d+(?:\.\d+)?)\s*%\s*of\s*(\d+(?:\.\d+)?)/i);
+ if(pct){let a=+pct[1],b=+pct[2],v=a/100*b;out.textContent=`To find ${a}% of ${b}:\n1. Change the percent to a decimal: ${a/100}.\n2. Multiply by ${b}.\nResult: ${v}.`;return}
+ out.textContent='I can currently explain basic arithmetic, percentages written like “15% of 80,” and one-step linear equations written like “3x + 5 = 20.” Try rewriting the problem in one of those formats.';
+}
+let demoTimer=null;
+function runDemo(){let el=document.getElementById('demoStatus'),steps=['Opening the practice workspace…','Loading a sample math question…','Checking the selected practice response…','Showing feedback and updating local progress…','Demo complete. No external website was accessed.'];let i=0;el.textContent=steps[0];if(demoTimer)clearInterval(demoTimer);demoTimer=setInterval(()=>{i++;el.textContent=steps[i];if(i===steps.length-1)clearInterval(demoTimer)},850)}
+const qs=[
+ {q:'Solve: 3x + 4 = 19. What is x?',a:['x = 3','x = 5','x = 7','x = 15'],c:1,why:'Subtract 4 from both sides: 3x = 15. Divide by 3, so x = 5.'},
+ {q:'What is 25% of 64?',a:['12','16','18','24'],c:1,why:'25% is one quarter. 64 ÷ 4 = 16.'},
+ {q:'A rectangle is 9 units long and 4 units wide. What is its area?',a:['13 square units','26 square units','36 square units','72 square units'],c:2,why:'Area = length × width = 9 × 4 = 36 square units.'},
+ {q:'Simplify: 6 + 3 × 4.',a:['36','24','18','15'],c:2,why:'Multiply first: 3 × 4 = 12. Then add 6 to get 18.'}
+];
+let qi=0,correct=0,done=new Set();
+function renderQ(){let q=qs[qi];document.getElementById('qTopic').textContent='Math warm-up';document.getElementById('qNumber').textContent=`Question ${qi+1} of ${qs.length}`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='Choose an answer to see an explanation.';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join('');document.getElementById('practiceBar').style.width=(done.size/qs.length*100)+'%';}
+function answer(i){let q=qs[qi],el=document.getElementById('feedback');if(done.has(qi)){el.textContent='You already answered this question. Move to the next one.';return}if(i===q.c){correct++;done.add(qi);el.textContent='Nice work! '+q.why}else{el.textContent='Not quite. '+q.why+' Try the next one.';done.add(qi)}document.getElementById('score').textContent=correct;document.getElementById('homeCount').textContent=done.size+' questions completed';document.getElementById('homeBar').style.width=(done.size/qs.length*100)+'%';document.getElementById('practiceBar').style.width=(done.size/qs.length*100)+'%';}
+function nextQuestion(){qi=(qi+1)%qs.length;renderQ()}
+function numberSprint(){let a=Math.floor(Math.random()*12)+2,b=Math.floor(Math.random()*12)+2;let ans=a*b;document.getElementById('gameOutput').innerHTML=`<b>Quick challenge:</b> What is ${a} × ${b}?<br><input class="field" id="sprintAnswer" placeholder="Your answer"><button class="btn small" onclick="checkSprint(${ans})">Check</button>`}
+function checkSprint(n){let v=Number(document.getElementById('sprintAnswer').value);document.getElementById('gameOutput').textContent=v===n?'Correct! Great work.':'Not quite — try another one!'}
+renderQ();
+</script>
+</body>
+</html>
